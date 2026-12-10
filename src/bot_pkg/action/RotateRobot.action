@@ -1,0 +1,9 @@
+# Goal
+float64 target_angle
+---
+# Result
+bool success
+float64 final_angle
+---
+# Feedback
+float64 current_angle

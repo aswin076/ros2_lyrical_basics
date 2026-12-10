@@ -1,0 +1,10 @@
+# Goal
+int32 number_of_laps
+---
+# Result
+bool success
+float64 total_distance
+---
+# Feedback
+int32 current_lap
+float64 distance_covered

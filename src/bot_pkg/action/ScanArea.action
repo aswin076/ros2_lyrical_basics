@@ -1,0 +1,9 @@
+# Goal
+float64 scan_radius
+---
+# Result
+bool success
+int32 objects_found
+---
+# Feedback
+float64 current_angle

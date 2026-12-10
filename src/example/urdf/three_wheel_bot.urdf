@@ -1,0 +1,299 @@
+<?xml version="1.0"?>
+<robot name="three_wheel_bot">
+
+  <!-- ==================== MATERIALS ==================== -->
+  <material name="dark_grey">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+  <material name="blue_tier">
+    <color rgba="0.12 0.35 0.75 1.0"/>
+  </material>
+  <material name="silver">
+    <color rgba="0.75 0.75 0.75 1.0"/>
+  </material>
+  <material name="rubber">
+    <color rgba="0.06 0.06 0.06 1.0"/>
+  </material>
+  <material name="lidar_red">
+    <color rgba="0.8 0.1 0.1 1.0"/>
+  </material>
+
+  <!-- ==================== BASE FOOTPRINT (GROUND FRAME) ==================== -->
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0.0 0.0 0.05" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== BASE LINK (3 FLOORS + 6 PILLARS) ==================== -->
+  <link name="base_link">
+    <!-- Low, centered CoM inside the 3-wheel support triangle -->
+    <inertial>
+      <origin xyz="0.0 0.0 0.04" rpy="0 0 0"/>
+      <mass value="3.5"/>
+      <inertia ixx="0.035" ixy="0" ixz="0"
+               iyy="0.035" iyz="0" izz="0.045"/>
+    </inertial>
+
+    <!-- Floor 1 (Bottom, z = 0.0 in base_link / 0.05 m above ground) -->
+    <visual>
+      <origin xyz="0 0 0.0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.15" length="0.01"/></geometry>
+      <material name="blue_tier"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.15" length="0.01"/></geometry>
+    </collision>
+
+    <!-- Floor 2 (Middle, z = 0.09 in base_link / 0.14 m above ground) -->
+    <visual>
+      <origin xyz="0 0 0.09" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.15" length="0.01"/></geometry>
+      <material name="blue_tier"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.09" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.15" length="0.01"/></geometry>
+    </collision>
+
+    <!-- Floor 3 (Top, z = 0.18 in base_link / 0.23 m above ground) -->
+    <visual>
+      <origin xyz="0 0 0.18" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.15" length="0.01"/></geometry>
+      <material name="blue_tier"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.18" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.15" length="0.01"/></geometry>
+    </collision>
+
+    <!-- 3 Support Pillars: Floor 1 to Floor 2 (120 deg apart at r = 0.12 m) -->
+    <visual>
+      <origin xyz="0.12 0.0 0.045" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.08"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.06 0.1039 0.045" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.08"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.06 -0.1039 0.045" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.08"/></geometry>
+      <material name="silver"/>
+    </visual>
+
+    <!-- 3 Support Pillars: Floor 2 to Floor 3 -->
+    <visual>
+      <origin xyz="0.12 0.0 0.135" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.08"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.06 0.1039 0.135" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.08"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <visual>
+      <origin xyz="-0.06 -0.1039 0.135" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.008" length="0.08"/></geometry>
+      <material name="silver"/>
+    </visual>
+
+    <!-- Single Rear Caster Mount Bracket -->
+    <visual>
+      <origin xyz="-0.11 0.0 -0.01" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.015" length="0.01"/></geometry>
+      <material name="dark_grey"/>
+    </visual>
+  </link>
+
+  <!-- ==================== DRIVE WHEELS (SHIFTED FORWARD TO X = 0.07) ==================== -->
+  <link name="left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.00021" ixy="0" ixz="0"
+               iyy="0.00038" iyz="0" izz="0.00021"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0.07 0.165 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+
+  <link name="right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.3"/>
+      <inertia ixx="0.00021" ixy="0" ixz="0"
+               iyy="0.00038" iyz="0" izz="0.00021"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+      <material name="rubber"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5707963 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0.07 -0.165 0.0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <dynamics damping="0.02" friction="0.01"/>
+  </joint>
+
+  <!-- ==================== SINGLE REAR CASTER WHEEL ==================== -->
+  <link name="caster_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.15"/>
+      <inertia ixx="0.000024" ixy="0" ixz="0"
+               iyy="0.000024" iyz="0" izz="0.000024"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><sphere radius="0.02"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="caster_wheel_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_wheel"/>
+    <origin xyz="-0.11 0.0 -0.03" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== 2D LIDAR ON TOP FLOOR ==================== -->
+  <link name="lidar_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.2"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0"
+               iyy="0.0001" iyz="0" izz="0.00012"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.04"/></geometry>
+      <material name="lidar_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.035" length="0.04"/></geometry>
+    </collision>
+  </link>
+
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar_link"/>
+    <origin xyz="0.0 0.0 0.205" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ==================== GAZEBO FRICTION & SENSORS ==================== -->
+  <gazebo reference="left_wheel">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="right_wheel">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="caster_wheel">
+    <mu1>0.001</mu1>
+    <mu2>0.001</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="lidar_link">
+    <sensor name="lidar" type="gpu_lidar">
+      <pose>0 0 0 0 0 0</pose>
+      <always_on>true</always_on>
+      <visualize>true</visualize>
+      <update_rate>10</update_rate>
+      <topic>/scan</topic>
+      <gz_frame_id>lidar_link</gz_frame_id>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>6.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </lidar>
+    </sensor>
+  </gazebo>
+
+  <!-- ==================== GAZEBO PLUGINS ==================== -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.33</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <max_linear_acceleration>0.5</max_linear_acceleration>
+      <min_linear_acceleration>-0.5</min_linear_acceleration>
+      <max_angular_acceleration>1.0</max_angular_acceleration>
+      <min_angular_acceleration>-1.0</min_angular_acceleration>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+      <topic>/joint_states</topic>
+    </plugin>
+
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+  </gazebo>
+
+</robot>
